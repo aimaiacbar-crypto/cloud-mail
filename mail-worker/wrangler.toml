@@ -6,14 +6,19 @@ keep_vars = true
 [observability]
 enabled = true
 
-#[[d1_databases]]
-#binding = "db"			# D1 binding name; do not change
-#database_name = ""		# D1 database name
-#database_id = ""		# D1 database id
+# Bindings for the acbarshop.cyou deployment (Cloudflare Workers Builds runs
+# `npx wrangler deploy` from this directory on every push to main).
+# These must stay uncommented: wrangler deploy removes bindings that are not
+# declared here, which previously dropped kv/db and broke the site.
+# The ids are resource identifiers, not credentials.
+[[d1_databases]]
+binding = "db"			# D1 binding name; do not change
+database_name = "cloudmail"
+database_id = "0d0d28c4-d572-425a-b58c-77fe0063935b"
 
-#[[kv_namespaces]]
-#binding = "kv"			# KV binding name; do not change
-#id = ""					# KV namespace id
+[[kv_namespaces]]
+binding = "kv"			# KV binding name; do not change
+id = "f88a80a06eb94c97bcf830b9e6da072e"
 
 #[[r2_buckets]]
 #binding = "r2"			# R2 binding name; do not change
