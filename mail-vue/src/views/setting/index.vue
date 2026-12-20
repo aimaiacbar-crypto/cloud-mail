@@ -154,6 +154,7 @@ function changeLang(lang) {
     setting = {}
   }
   localStorage.setItem('setting', JSON.stringify({...setting, lang}))
+  localStorage.setItem('zhTwMigrated', '1')
   window.location.reload()
 }
 

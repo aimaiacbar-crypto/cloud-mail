@@ -15,11 +15,18 @@ export async function init() {
     const accountStore = useAccountStore();
 
     const token = localStorage.getItem('token');
+    const browserLang = (navigator.language || 'en').toLowerCase()
+    const isHantBrowser = /^zh-(tw|hk|mo|hant)/.test(browserLang)
     if (!['zh', 'zh-TW', 'en'].includes(settingStore.lang)) {
-        const browserLang = (navigator.language || 'en').toLowerCase()
-        settingStore.lang = /^zh-(tw|hk|mo|hant)/.test(browserLang)
+        settingStore.lang = isHantBrowser
             ? 'zh-TW'
             : browserLang.startsWith('zh') ? 'zh' : 'en'
+    } else if (settingStore.lang === 'zh' && isHantBrowser && !localStorage.getItem('zhTwMigrated')) {
+        // Older versions stored every Chinese browser as 'zh' (Simplified).
+        // Upgrade those Traditional-Chinese browsers once; an explicit
+        // language choice afterwards is left alone.
+        settingStore.lang = 'zh-TW'
+        localStorage.setItem('zhTwMigrated', '1')
     }
 
     i18n.global.locale.value = settingStore.lang
