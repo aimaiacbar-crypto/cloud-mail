@@ -1,13 +1,19 @@
 import i18next from 'i18next';
 import zh from './zh.js'
+import zhTw from './zh-tw.js'
 import en from './en.js'
 import app from '../hono/hono';
 
+function normalizeLang(header) {
+	const lang = (header || 'en').toLowerCase()
+	if (/^zh-(tw|hk|mo|hant)/.test(lang)) return 'zh-TW'
+	if (lang.startsWith('zh')) return 'zh'
+	return 'en'
+}
+
 app.use('*', async (c, next) => {
-	const lang = c.req.header('accept-language')?.split('-')[0] || 'en'
-	i18next.init({
-		lng: lang,
-	});
+	const lang = normalizeLang(c.req.header('accept-language'))
+	await i18next.changeLanguage(lang)
 	return await next()
 })
 
@@ -17,6 +23,9 @@ const resources = {
 	},
 	zh: {
 		translation: zh,
+	},
+	'zh-TW': {
+		translation: zhTw,
 	},
 };
 

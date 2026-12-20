@@ -15,10 +15,11 @@ export async function init() {
     const accountStore = useAccountStore();
 
     const token = localStorage.getItem('token');
-    if (!settingStore.lang) {
-        let lang = navigator.language.split('-')[0]
-        lang = lang === 'zh' ? lang : 'en'
-        settingStore.lang = lang
+    if (!['zh', 'zh-TW', 'en'].includes(settingStore.lang)) {
+        const browserLang = (navigator.language || 'en').toLowerCase()
+        settingStore.lang = /^zh-(tw|hk|mo|hant)/.test(browserLang)
+            ? 'zh-TW'
+            : browserLang.startsWith('zh') ? 'zh' : 'en'
     }
 
     i18n.global.locale.value = settingStore.lang

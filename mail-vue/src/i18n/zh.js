@@ -393,5 +393,8 @@ const zh = {
     clientId: '客户端 ID',
     clientSecret: '客户端密钥',
     notOwner: '基础邮箱不属于您',
+    bindEmailTitle: '注册邮箱',
+    bind: '绑定',
+    bindEmailMsg: '请注册绑定一个邮箱',
 }
 export default zh

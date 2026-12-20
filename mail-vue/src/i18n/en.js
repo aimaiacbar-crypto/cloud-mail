@@ -393,6 +393,9 @@ const en = {
     clientId: 'Client ID',
     clientSecret: 'Client Secret',
     notOwner: 'Base email does not belong to you',
+    bindEmailTitle: 'Register email',
+    bind: 'Bind',
+    bindEmailMsg: 'Please register and bind an email address',
 }
 
 export default en
